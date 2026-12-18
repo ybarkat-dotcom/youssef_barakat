@@ -22,7 +22,7 @@
   const sectionArt = key => {
     const item = (c.sectionArt && c.sectionArt[key]) || {};
     const src = /^[\w.-]+\.(?:jpe?g|png|webp|avif)$/i.test(item.img || '') ? esc(item.img) : '';
-    return src ? `<figure class="section-figure"><img src="${src}" alt="${t(item.alt)}" width="720" height="405" loading="lazy" decoding="async"></figure>` : '';
+    return src ? `<figure class="section-figure f-${esc(key)}"><img src="${src}" alt="${t(item.alt)}" width="720" height="405" loading="lazy" decoding="async"></figure>` : '';
   };
   const M = c.motion || {};
   // The one figure on the page counts up once when it scrolls into view.
@@ -58,7 +58,7 @@
         <g stroke="#fc854b" fill="#211c17"><circle cx="49" cy="171" r="5"/><circle cx="383" cy="50" r="5"/><circle cx="384" cy="191" r="4"/><circle cx="110" cy="163" r="4"/></g>
         <rect x="177" y="86" width="88" height="82" rx="9" stroke="#5c3d2b" fill="#211c17"/>
         <rect x="187" y="96" width="68" height="62" rx="6" stroke="#ff8448" fill="#261b14"/>
-        <path d="M200 109v37h42m-34-7v-13m10 13v-20m10 20v-16m9 16v-26" stroke="#ff9a64" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M200 109v37h42" stroke="#ff9a64" stroke-width="2.5" stroke-linecap="round"/><path class="chart-bars" d="M208 139v-13m10 13v-20m10 20v-16m9 16v-26" stroke="#ff9a64" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M60 58h34m-34 9h20m255 102h28m-20-9h20M82 193h47" stroke="#ab6746" stroke-linecap="round"/>
       </svg>
     </div>

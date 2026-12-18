@@ -39,7 +39,7 @@ p,h1,h2,h3,h4,figure{margin:0}
 .diag-ref{margin-inline-start:auto;color:#c59f87;white-space:nowrap}
 .diagram-body{background:#191613}
 .schematic{width:100%;height:auto;display:block}
-.signal-flow{animation:trace 1.6s .2s ease-out both}
+.signal-flow{animation:trace 3.6s .4s ease-out infinite}
 @keyframes trace{from{stroke-dashoffset:0;opacity:0}25%{opacity:1}to{stroke-dashoffset:-100;opacity:0}}
 .diagram-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block-start:1px solid #47372a}
 .diagram-steps div{padding:9px 7px;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 6px;min-width:0;font-size:.72rem;color:#e4d5c8;line-height:1.25}
@@ -100,7 +100,7 @@ p,h1,h2,h3,h4,figure{margin:0}
 .portrait-main{aspect-ratio:1.24;background:repeating-linear-gradient(90deg,transparent 0 22px,#ff925912 23px 24px),repeating-linear-gradient(0deg,transparent 0 22px,#ff925912 23px 24px),radial-gradient(ellipse at 50% 45%,#603722,#201916 66%,#181613 96%);overflow:hidden}
 .portrait-data{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .portrait-image{padding:12px 0 0;object-position:center bottom;filter:drop-shadow(0 0 10px #ff8b4937)}
-.data-glint{animation:data-glint 2.3s .3s ease-out both;transform-origin:center}
+.data-glint{animation:data-glint 3.6s ease-in-out infinite alternate;transform-origin:center}
 @keyframes data-glint{from{opacity:.22;transform:translateY(4px)}45%{opacity:.9}to{opacity:.58;transform:none}}
 @media(max-width:619px){.portrait-main{max-height:255px;aspect-ratio:1.42}}
 .nav a.nav-extra{display:none}
@@ -189,7 +189,7 @@ a:focus-visible,.button:focus-visible,.skip:focus-visible{outline:2px solid var(
 .hero-bars{padding:12px 0 0;box-sizing:border-box;pointer-events:none}
 .hbar{fill:#fb8303;transform-box:fill-box;transform-origin:50% 100%;animation:bar-rise 6s cubic-bezier(.33,.66,.3,1) infinite both}
 .hbar.h1{fill:#fa8c02;animation-delay:0s}.hbar.h2{animation-delay:.15s}.hbar.h3{fill:#fb5a01;animation-delay:.3s}
-@keyframes bar-rise{0%{transform:scaleY(.04)}22%{transform:scaleY(1)}78%{transform:scaleY(1)}88%,100%{transform:scaleY(.04)}}
+@keyframes bar-rise{0%{transform:scaleY(.04)}20%{transform:scaleY(1)}70%{transform:scaleY(1)}84%,100%{transform:scaleY(.04)}}
 @keyframes art-float{from{transform:translateY(9px)}to{transform:translateY(-9px)}}
 .services-art{position:absolute;inset:0}
 .svc-cards{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -214,4 +214,55 @@ a:focus-visible,.button:focus-visible,.skip:focus-visible{outline:2px solid var(
   .button:hover .dl{transform:translateY(2px)}
   .portrait-image{transition:transform 1.1s ease-out}
   .portrait:hover .portrait-image{transform:scale(1.035)}
+}
+
+/* ---- V11: ambient motion. The page is never still. Everything here is off
+   under prefers-reduced-motion, moves no text, and shifts no layout. ---- */
+@keyframes draw-float{from{transform:translateY(var(--fy,7px))}to{transform:translateY(calc(var(--fy,7px) * -1))}}
+@keyframes bg-drift{from{transform:translate3d(-10px,6px,0) scale(1.04)}to{transform:translate3d(12px,-8px,0) scale(1.09)}}
+@keyframes grid-slide{from{background-position:0 0,0 0,50% 45%}to{background-position:24px 0,0 24px,50% 45%}}
+@keyframes card-breathe{0%,100%{opacity:0;transform:translateY(2px)}50%{opacity:.34;transform:translateY(-2px)}}
+@keyframes chart-bars{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.82)}}
+@keyframes cover-drift{from{transform:translateY(-2px)}to{transform:translateY(1px)}}
+@keyframes dot-pulse{0%,100%{box-shadow:0 0 0 3px #ff844823}50%{box-shadow:0 0 0 6px #ff84481f}}
+
+@media(prefers-reduced-motion:no-preference){
+  /* 1. every section drawing floats on its own slow cycle, out of step */
+  .section-figure{animation:draw-float var(--fd,10s) ease-in-out var(--fdel,0s) infinite alternate;will-change:transform}
+  .f-about{--fy:6px;--fd:8s;--fdel:-2s}
+  .f-experience{--fy:8px;--fd:9.5s;--fdel:-5.5s}
+  .f-projects{--fy:7px;--fd:10.5s;--fdel:-8s}
+  .f-skills{--fy:9px;--fd:8.4s;--fdel:-3.2s}
+  .f-credentials{--fy:5px;--fd:11.2s;--fdel:-9.4s}
+  .f-contact{--fy:7px;--fd:7.6s;--fdel:-6.4s}
+  /* the services drawing breathes on its own beat, cards drift inside it */
+  .services-shot{animation:draw-float 7.8s ease-in-out -3.1s infinite alternate;--fy:7px}
+  /* 2. charts keep moving: schematic trace, its bars, the sparkles, the card charts */
+  .chart-bars{transform-box:fill-box;transform-origin:50% 100%;animation:chart-bars 4.2s ease-in-out infinite}
+  .project-cover svg{animation:cover-drift 6.5s ease-in-out infinite alternate}
+  .project:nth-child(2) .project-cover svg{animation-delay:-2.1s}
+  .project:nth-child(3) .project-cover svg{animation-delay:-4.4s}
+  .project:nth-child(4) .project-cover svg{animation-delay:-1.2s}
+  .project:nth-child(2n) .project-cover svg{animation-duration:7.8s}
+  /* 3. slow glow and grid behind the hero and the services card */
+  .hero{position:relative;isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:-6% 0;z-index:-1;pointer-events:none;
+    background:repeating-linear-gradient(90deg,transparent 0 27px,#ff925910 28px 29px),repeating-linear-gradient(0deg,transparent 0 27px,#ff925910 28px 29px),radial-gradient(ellipse 58% 46% at 26% 32%,#40271a 0%,transparent 68%),radial-gradient(ellipse 52% 44% at 82% 72%,#2d1c13 0%,transparent 66%);
+    background-position:center;will-change:transform;animation:bg-drift 38s ease-in-out infinite alternate}
+  .services-head{position:relative}
+  .services-head::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:repeating-linear-gradient(90deg,transparent 0 25px,#ff92590e 26px 27px),repeating-linear-gradient(0deg,transparent 0 25px,#ff92590e 26px 27px),radial-gradient(ellipse 55% 60% at 74% 22%,#4a2b19 0%,transparent 62%),radial-gradient(ellipse 50% 50% at 12% 88%,#2b1c14 0%,transparent 60%);
+    background-position:center;will-change:transform;animation:bg-drift 44s ease-in-out -9s infinite alternate}
+  .services-head>*{position:relative;z-index:1}
+  /* 5. cards breathe: a soft warm edge drifts 2px, the card itself never moves */
+  .panel,.project,.service-panel{position:relative}
+  .panel::after,.project::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    box-shadow:inset 0 1px 0 #ffb083,inset 0 0 0 1px #ff9159,inset 0 12px 28px -24px #ff9159;
+    animation:card-breathe 7.5s ease-in-out infinite}
+  .project::after{animation-delay:-1.6s}
+  .panel:nth-child(2n)::after{animation-delay:-3.4s;animation-duration:8.6s}
+  .panel:nth-child(3n)::after{animation-delay:-5.9s;animation-duration:9.4s}
+  .service-panel::after{animation-duration:8.2s}
+  .service-panel:nth-child(2n)::after{animation-delay:-4.7s}
+  .dot{animation:dot-pulse 3.4s ease-in-out infinite}
 }
