@@ -25,6 +25,10 @@
     return src ? `<figure class="section-figure"><img src="${src}" alt="${t(item.alt)}" width="720" height="405" loading="lazy" decoding="async"></figure>` : '';
   };
   const M = c.motion || {};
+  // The one figure on the page counts up once when it scrolls into view.
+  const countText = String(tx(c.teaching.count) || '');
+  const countNum = +countText.replace(/[^\d]/g, '') || 0;
+  const countSuffix = countText.replace(/[\d,\s]/g, '');
   // Live bars over the dashboard he holds. Three masks paint out the drawn bars,
   // three rects redraw them so they can fill in. Coordinates are pixels of portrait.webp.
   const heroBars = () => `<svg class="hero-bars" viewBox="0 0 620 652" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
@@ -120,7 +124,7 @@
             <article class="panel mismar" data-reveal><h3>${t(c.mismar.name)}</h3><p class="muted industry">${t(c.mismar.industry)}</p>
               <ol class="timeline" role="list">${c.mismar.roles.map(r=>`<li><h4>${t(r.title)}</h4><p class="role-date">${t(r.date)}</p><p class="muted">${t(r.detail)}</p></li>`).join('')}</ol>
             </article>
-            <article class="panel teaching" data-reveal><h3><bdi>${t(c.teaching.name)}</bdi></h3><p class="role-date">${t(c.teaching.date)}</p><div class="metric"><bdi>${t(c.teaching.count)}</bdi><span>${t(c.teaching.metric)}</span></div><h4>${t(c.teaching.role)}</h4><p class="muted">${t(c.teaching.detail)}</p></article>
+            <article class="panel teaching" data-reveal><h3><bdi>${t(c.teaching.name)}</bdi></h3><p class="role-date">${t(c.teaching.date)}</p><div class="metric"><bdi${countNum>1?` data-count="${countNum}" data-suffix="${esc(countSuffix)}"`:''}>${t(c.teaching.count)}</bdi><span>${t(c.teaching.metric)}</span></div><h4>${t(c.teaching.role)}</h4><p class="muted">${t(c.teaching.detail)}</p></article>
           </div>
           <div class="other-roles">${c.otherRoles.map(r=>`<article class="panel other-role" data-reveal><h3>${t(r.organization)}</h3><h4>${t(r.title)}</h4><p class="role-date">${t(r.date)}</p>${r.detail?`<p class="muted">${t(r.detail)}</p>`:''}</article>`).join('')}</div>
         </section>
@@ -157,6 +161,22 @@
         if (item.isIntersecting) { item.target.classList.add('enter'); revealObserver.unobserve(item.target); }
       }), { threshold: .16 });
       root.querySelectorAll('[data-reveal]').forEach(node => revealObserver.observe(node));
+    const counter = root.querySelector('[data-count]');
+    if (counter && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const target = +counter.dataset.count || 0, suffix = counter.dataset.suffix || '', final = counter.textContent;
+      const countObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        countObserver.disconnect();
+        const start = performance.now(), span = 1400;
+        const step = now => {
+          const p = Math.min(1, (now - start) / span), eased = 1 - Math.pow(1 - p, 3);
+          counter.textContent = Math.round(target * eased).toLocaleString('en-US') + suffix;
+          if (p < 1) requestAnimationFrame(step); else counter.textContent = final;
+        };
+        requestAnimationFrame(step);
+      }), {threshold: .4});
+      countObserver.observe(counter);
+    }
     }
     const image = root.querySelector('.portrait-image');
     if (image) {
