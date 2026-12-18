@@ -10,6 +10,7 @@
   const t = value => esc(tx(value));
   const l = key => t(c.labels[key]);
   const http = value => { try {const u=new URL(value); return ['http:','https:'].includes(u.protocol)?esc(u.href):'';} catch {return '';} };
+  const download = '<svg class="dl" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 4-4m-4 4L6 8M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const arr = `<svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const marks = {
     pipeline: '<path d="M8 13h26v21H8zM53 23h26v21H53zM98 13h26v21H98zM34 23h12l7 10m26 0 7-10h12"/><path d="M15 20h12m-12 6h8m37 4h12m-12 6h8m37-16h12m-12 6h8"/>',
@@ -61,6 +62,9 @@
     document.title = `${tx(c.name)} | ${tx(c.hero.label)}`;
     const mail = esc(`mailto:${c.contact.email}`);
     const tel = esc(`tel:${c.contact.phone.replace(/[^+\d]/g,'')}`);
+    const photoSrc = /^[\w.-]+\.(?:jpe?g|png|webp|avif)$/i.test(c.photo || '') ? esc(c.photo) : '';
+    const cvHref = /^[\w./-]+\.pdf$/i.test(c.resume || '') ? esc(c.resume) : '';
+    const cvButton = cvHref ? `<a class="button ghost cv-button" href="${cvHref}" target="_blank" rel="noopener noreferrer">${l('cv')}${download}</a>` : '';
     const social = [['LinkedIn',c.contact.linkedin],['GitHub',c.contact.github]].filter(([,url])=>http(url)).map(([name,url])=>`<a class="button ghost" href="${http(url)}"><bdi>${name}</bdi>${arr}</a>`).join('');
     root.innerHTML = `<a class="skip" href="#main">${l('skip')}</a>
       <header class="top" id="top"><div class="wrap top-row">
@@ -75,9 +79,9 @@
           <h1 id="hero-title">${t(c.name)}<span class="period" aria-hidden="true">.</span></h1>
           <p class="pitch">${t(c.hero.pitch)}</p>
           <p class="intro">${t(c.hero.intro)}</p>
-          <div class="actions"><a class="button primary" href="#services">${l('services')}${arr}</a><a class="button ghost" href="#contact">${l('contact')}</a></div>
+          <div class="actions"><a class="button primary" href="#work">${l('view')}${arr}</a><a class="button ghost" href="#contact">${l('contact')}</a>${cvButton}</div>
         </div>${portrait()}</section>
-        <section id="services" class="chapter">${head('01','services','serviceHeading','serviceIntro')}
+        <section id="services" class="chapter"><header class="section-head" data-reveal><p class="index"><bdi>01</bdi><span></span>${l('services')}</p><h2>${l('serviceHeading')}</h2><div class="lead-row"><p class="muted">${l('serviceIntro')}</p>${photoSrc?`<figure class="portrait-chip" aria-hidden="true"><img src="${photoSrc}" alt="" loading="lazy" decoding="async"></figure>`:''}</div></header>
           <div class="service-grid">${c.services.map((r,i)=>`<article class="panel service-panel" data-reveal><bdi class="stack-id" aria-hidden="true">/ 0${i+1}</bdi><h3>${t(r.name)}</h3><p class="muted">${t(r.detail)}</p></article>`).join('')}</div>
         </section>
         <section id="about" class="chapter">${head('02','about','aboutHeading')}
@@ -121,8 +125,8 @@
           </div>
         </section>
         <section id="contact" class="chapter">${head('07','contact','contactHeading')}
-          <div class="contact-panel panel" data-reveal><div><p class="availability"><span class="dot" aria-hidden="true"></span>${t(c.hero.availability)}</p><p class="muted region">${t(c.hero.region)}</p><p class="contact-note">${t(c.contact.note)}</p><div class="actions"><a class="button primary" href="${mail}">${l('email')}${arr}</a>${social}</div></div>
-          <address><a href="${mail}"><bdi>${t(c.contact.email)}</bdi></a><a href="${tel}"><bdi dir="ltr">${t(c.contact.phone)}</bdi></a></address></div>
+          <div class="contact-panel panel" data-reveal><div><p class="availability"><span class="dot" aria-hidden="true"></span>${t(c.hero.availability)}</p><p class="muted region">${t(c.hero.region)}</p><p class="contact-note">${t(c.contact.note)}</p><div class="actions"><a class="button primary" href="${mail}">${l('email')}${arr}</a>${cvButton}${social}</div></div>
+          <address><a href="${mail}"><bdi>${t(c.contact.email)}</bdi></a><a href="${tel}"><bdi dir="ltr">${t(c.contact.phone)}</bdi></a></address>${photoSrc?`<figure class="portrait-block" aria-hidden="true"><img class="portrait-crop" src="${photoSrc}" alt="" loading="lazy" decoding="async"></figure>`:''}</div>
         </section>
       </main>
       <footer class="wrap footer"><span>${t(c.name)}</span><a href="#top">${l('back')} <span aria-hidden="true">↑</span></a></footer>`;

@@ -8,6 +8,8 @@ window.PORTFOLIO = {
   brand: "YB",
   // PHOTO: replace portrait.webp in this folder, or change the filename below.
   photo: "portrait.webp",
+  // CV: the PDF that the Download CV buttons open. Keep it at this path in the site.
+  resume: "assets/resume/Youssef_Barakat_CV.pdf",
   hero: {
     label: { en: "BUSINESS ANALYSIS / DATA ENGINEERING / BI", ar: "تحليل الأعمال / هندسة البيانات / ذكاء الأعمال" },
     pitch: { en: "Good data. Better decisions.", ar: "بيانات موثوقة. قرارات أفضل." },
@@ -182,7 +184,8 @@ window.PORTFOLIO = {
     skip: { en: "Skip to content", ar: "الانتقال إلى المحتوى" },
     work: { en: "Projects", ar: "المشروعات" }, experience: { en: "Experience", ar: "الخبرة" },
     stack: { en: "Skills", ar: "المهارات" }, contact: { en: "Contact", ar: "التواصل" },
-    view: { en: "Explore projects", ar: "تصفّح المشروعات" }, email: { en: "Email me", ar: "راسلني بالبريد" },
+    view: { en: "Explore projects", ar: "تصفّح المشروعات" },
+    cv: { en: "Download CV", ar: "تحميل السيرة الذاتية" }, email: { en: "Email me", ar: "راسلني بالبريد" },
     system: { en: "FROM INPUT TO INSIGHT", ar: "من مصدر البيانات إلى القرار" },
     workHeading: { en: "Selected projects", ar: "مشروعات مختارة" },
     workIntro: { en: "What I built and what each project made possible.", ar: "ما بنيته والنتيجة التي أتاحها كل مشروع." },
