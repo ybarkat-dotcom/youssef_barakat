@@ -8,6 +8,8 @@ window.PORTFOLIO = {
   brand: "YB",
   // PHOTO: replace portrait.webp in this folder, or change the filename below.
   photo: "portrait.webp",
+  // SERVICES ILLUSTRATION: the second drawing used beside the services intro.
+  photoServices: "portrait-services.webp",
   // CV: the PDF that the Download CV buttons open. Keep it at this path in the site.
   resume: "assets/resume/Youssef_Barakat_CV.pdf",
   hero: {
@@ -197,7 +199,7 @@ window.PORTFOLIO = {
     credentials: { en: "Background", ar: "المؤهلات" }, credentialsHeading: { en: "Education & credentials", ar: "التعليم والمؤهلات" },
     education: { en: "Education", ar: "التعليم" }, awards: { en: "Honors & awards", ar: "التكريم والجوائز" },
     certifications: { en: "Certifications", ar: "الشهادات" }, languages: { en: "Languages", ar: "اللغات" },
-    portrait: { en: "PORTRAIT", ar: "الصورة الشخصية" }, photoPending: { en: "Photo to be added", ar: "الصورة ستُضاف لاحقًا" },
+    portrait: { en: "PORTRAIT", ar: "الصورة الشخصية" }, servicesFigure: { en: "WHAT I DELIVER", ar: "ما أقدّمه" }, photoPending: { en: "Photo to be added", ar: "الصورة ستُضاف لاحقًا" },
     services: { en: "Services", ar: "الخدمات" }, serviceHeading: { en: "What I can help with", ar: "كيف أقدر أساعدك؟" },
     serviceIntro: { en: "Available for remote projects and training.", ar: "متاح للمشروعات والتدريب عن بُعد." },
     workingHeading: { en: "How I work with people", ar: "كيف أعمل مع الآخرين" },

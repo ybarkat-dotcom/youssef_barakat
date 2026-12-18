@@ -63,6 +63,7 @@
     const mail = esc(`mailto:${c.contact.email}`);
     const tel = esc(`tel:${c.contact.phone.replace(/[^+\d]/g,'')}`);
     const photoSrc = /^[\w.-]+\.(?:jpe?g|png|webp|avif)$/i.test(c.photo || '') ? esc(c.photo) : '';
+    const servicesSrc = /^[\w.-]+\.(?:jpe?g|png|webp|avif)$/i.test(c.photoServices || '') ? esc(c.photoServices) : '';
     const cvHref = /^[\w./-]+\.pdf$/i.test(c.resume || '') ? esc(c.resume) : '';
     const cvButton = cvHref ? `<a class="button ghost cv-button" href="${cvHref}" target="_blank" rel="noopener noreferrer">${l('cv')}${download}</a>` : '';
     const social = [['LinkedIn',c.contact.linkedin],['GitHub',c.contact.github]].filter(([,url])=>http(url)).map(([name,url])=>`<a class="button ghost" href="${http(url)}"><bdi>${name}</bdi>${arr}</a>`).join('');
@@ -81,7 +82,7 @@
           <p class="intro">${t(c.hero.intro)}</p>
           <div class="actions"><a class="button primary" href="#work">${l('view')}${arr}</a><a class="button ghost" href="#contact">${l('contact')}</a>${cvButton}</div>
         </div>${portrait()}</section>
-        <section id="services" class="chapter"><header class="section-head" data-reveal><p class="index"><bdi>01</bdi><span></span>${l('services')}</p><h2>${l('serviceHeading')}</h2><div class="lead-row"><p class="muted">${l('serviceIntro')}</p>${photoSrc?`<figure class="portrait-chip" aria-hidden="true"><img src="${photoSrc}" alt="" loading="lazy" decoding="async"></figure>`:''}</div></header>
+        <section id="services" class="chapter"><header class="section-head services-head" data-reveal><div class="diagram-bar"><span class="dot"></span>${l('servicesFigure')}<span class="diag-ref" dir="ltr">YB / 02</span></div><div class="services-body"><div class="services-copy"><p class="index"><bdi>01</bdi><span></span>${l('services')}</p><h2>${l('serviceHeading')}</h2><p class="muted">${l('serviceIntro')}</p></div>${servicesSrc?`<figure class="services-figure"><div class="services-shot"><img src="${servicesSrc}" alt="${lang==='ar'?'رسم توضيحي ليوسف بركات وبطاقات الخدمات تطفو فوق يديه':'Illustration of '+t(c.name)+' with service cards floating above his open hands'}" loading="lazy" decoding="async"></div></figure>`:''}</div></header>
           <div class="service-grid">${c.services.map((r,i)=>`<article class="panel service-panel" data-reveal><bdi class="stack-id" aria-hidden="true">/ 0${i+1}</bdi><h3>${t(r.name)}</h3><p class="muted">${t(r.detail)}</p></article>`).join('')}</div>
         </section>
         <section id="about" class="chapter">${head('02','about','aboutHeading')}
@@ -126,7 +127,7 @@
         </section>
         <section id="contact" class="chapter">${head('07','contact','contactHeading')}
           <div class="contact-panel panel" data-reveal><div><p class="availability"><span class="dot" aria-hidden="true"></span>${t(c.hero.availability)}</p><p class="muted region">${t(c.hero.region)}</p><p class="contact-note">${t(c.contact.note)}</p><div class="actions"><a class="button primary" href="${mail}">${l('email')}${arr}</a>${cvButton}${social}</div></div>
-          <address><a href="${mail}"><bdi>${t(c.contact.email)}</bdi></a><a href="${tel}"><bdi dir="ltr">${t(c.contact.phone)}</bdi></a></address>${photoSrc?`<figure class="portrait-block" aria-hidden="true"><img class="portrait-crop" src="${photoSrc}" alt="" loading="lazy" decoding="async"></figure>`:''}</div>
+          <address><a href="${mail}"><bdi>${t(c.contact.email)}</bdi></a><a href="${tel}"><bdi dir="ltr">${t(c.contact.phone)}</bdi></a></address></div>
         </section>
       </main>
       <footer class="wrap footer"><span>${t(c.name)}</span><a href="#top">${l('back')} <span aria-hidden="true">↑</span></a></footer>`;
