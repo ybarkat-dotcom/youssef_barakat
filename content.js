@@ -102,14 +102,19 @@ window.PORTFOLIO = {
     detail: { en: "I started Barakat Analytics to teach students and professionals by having them work through real data tasks. I teach Excel, SQL, Power BI, and Python through applied projects.", ar: "أسست Barakat Analytics لتعليم الطلاب والمهنيين من خلال مهام عملية على البيانات. أدرّس Excel وSQL وPower BI وPython عبر مشروعات تطبيقية." }
   },
 
-  // 6. STACK / الأدوات والمهارات
+  // 6. TECHNICAL SKILLS / المهارات التقنية
   stack: [
-    { name: { en: "Data engineering", ar: "هندسة البيانات" }, tools: ["SQL", "Python", "ETL", "BigQuery", "PostgreSQL", "MySQL", "Oracle", "SQL Server", "C++"] },
-    { name: { en: "Business intelligence", ar: "ذكاء الأعمال" }, tools: ["Power BI", "Looker Studio", "Tableau", "Advanced Excel"] },
-    { name: { en: "Business analysis", ar: "تحليل الأعمال" }, tools: [
-      { en: "KPI reporting", ar: "تقارير مؤشرات الأداء" }, { en: "Pricing & sales analysis", ar: "تحليل الأسعار والمبيعات" },
-      { en: "Inventory management", ar: "إدارة المخزون" }, { en: "Process improvement", ar: "تحسين العمليات" },
-      { en: "Data validation", ar: "التحقق من البيانات" }
+    { name: { en: "Data Engineering", ar: "هندسة البيانات" }, detail: { en: "Build and maintain data pipelines, and check the quality of the data before it reaches reporting.", ar: "أبني خطوط معالجة البيانات وأصونها، وأتحقق من جودة البيانات قبل استخدامها في التقارير." }, groups: [
+      { name: { en: "Programming", ar: "البرمجة" }, items: ["SQL", "Python", "C++"] },
+      { name: { en: "Data workflows", ar: "سير عمل البيانات" }, items: [{ en: "ETL and data pipelines", ar: "عمليات ETL وخطوط معالجة البيانات" }, { en: "Data cleaning and validation", ar: "تنظيف البيانات والتحقق منها" }] }
+    ] },
+    { name: { en: "Business Intelligence & Databases", ar: "ذكاء الأعمال وقواعد البيانات" }, detail: { en: "Build dashboards and visual reports using data from spreadsheets and databases.", ar: "أبني لوحات متابعة وتقارير مرئية باستخدام بيانات من جداول البيانات وقواعد البيانات." }, groups: [
+      { name: { en: "Reporting and visualization", ar: "إعداد التقارير وعرض البيانات" }, items: ["Power BI", "Looker Studio", "Tableau", "Advanced Excel", { en: "Data visualization", ar: "التصور البصري للبيانات" }] },
+      { name: { en: "Databases", ar: "قواعد البيانات" }, items: ["PostgreSQL", "MySQL", "Oracle", "SQL Server"] }
+    ] },
+    { name: { en: "Business Analysis", ar: "تحليل الأعمال" }, detail: { en: "Use sales, pricing, and inventory data to help teams understand performance and decide what to change.", ar: "أستخدم بيانات المبيعات والتسعير والمخزون لمساعدة الفرق على فهم الأداء وتحديد ما يحتاج إلى تغيير." }, groups: [
+      { name: { en: "Performance and operations", ar: "الأداء والعمليات" }, items: [{ en: "KPI reporting", ar: "تقارير مؤشرات الأداء" }, { en: "Sales and pricing analysis", ar: "تحليل المبيعات والتسعير" }, { en: "Inventory management", ar: "إدارة المخزون" }] },
+      { name: { en: "Processes and communication", ar: "العمليات والتواصل" }, items: [{ en: "Business process improvement", ar: "تحسين عمليات الأعمال" }, { en: "Stakeholder reporting", ar: "إعداد تقارير لأصحاب المصلحة" }] }
     ] }
   ],
 
@@ -148,24 +153,51 @@ window.PORTFOLIO = {
     ]
   },
 
-  // 9. PAGE LABELS / عناوين وأزرار الصفحة
+  // 9. OTHER EXPERIENCE / خبرات أخرى
+  otherRoles: [
+    { organization: "micro1", title: { en: "Business Analyst", ar: "محلل أعمال" }, date: { en: "Jun 2026 to present · Remote", ar: "يونيو 2026 حتى الآن · عن بُعد" }, detail: { en: "Deliver scoped analytics projects for clients through the micro1 platform.", ar: "أنفّذ للعملاء مشروعات تحليل بيانات محددة النطاق عبر منصة micro1." } },
+    { organization: { en: "Beni-Suef University", ar: "جامعة بني سويف" }, title: { en: "Data Analytics Lecturer", ar: "محاضر في تحليل البيانات" }, date: { en: "Jul 2026", ar: "يوليو 2026" }, detail: { en: "Delivered data analytics lectures for the Faculty of Graduate Studies for Advanced Sciences as part of the Job Market Readiness Initiative.", ar: "قدّمت محاضرات في تحليل البيانات لكلية الدراسات العليا للعلوم المتقدمة ضمن مبادرة التأهيل لسوق العمل." } },
+    { organization: { en: "Future Academy", ar: "أكاديمية المستقبل" }, title: { en: "Data Analytics Lecturer", ar: "محاضر في تحليل البيانات" }, date: { en: "May 2026", ar: "مايو 2026" } },
+    { organization: { en: "Al-Walaa Academy for Science and Technology", ar: "أكاديمية الولاء للعلوم والتكنولوجيا" }, title: { en: "Data Analytics Lecturer", ar: "محاضر في تحليل البيانات" }, date: { en: "Dec 2025", ar: "ديسمبر 2025" }, detail: { en: "Delivered professional training in data analytics and business intelligence.", ar: "قدّمت تدريبًا مهنيًا في تحليل البيانات وذكاء الأعمال." } }
+  ],
+
+  // 10. SERVICES / الخدمات
+  services: [
+    { name: { en: "BI dashboards", ar: "لوحات ذكاء الأعمال" }, detail: { en: "Build interactive Power BI dashboards so your team can track KPIs and explore trends without requesting a new report each time.", ar: "أبني لوحات Power BI تفاعلية تساعد فريقك على متابعة مؤشرات الأداء واستكشاف الاتجاهات دون طلب تقرير جديد في كل مرة." } },
+    { name: { en: "SQL & data pipelines", ar: "SQL وخطوط معالجة البيانات" }, detail: { en: "Build SQL and Python pipelines, clean and validate source data, and set up a reporting layer for recurring reports.", ar: "أبني خطوط معالجة باستخدام SQL وPython، وأنظّف بيانات المصادر وأتحقق منها، وأجهّز طبقة بيانات للتقارير الدورية." } },
+    { name: { en: "Sales & pricing analysis", ar: "تحليل المبيعات والتسعير" }, detail: { en: "Analyze sales and demand trends to give your team evidence for pricing decisions.", ar: "أحلّل اتجاهات المبيعات والطلب حتى يستند فريقك إلى البيانات عند اتخاذ قرارات التسعير." } },
+    { name: { en: "Inventory & operations analysis", ar: "تحليل المخزون والعمليات" }, detail: { en: "Review inventory and daily workflows to identify stockout risks and bottlenecks.", ar: "أراجع المخزون وسير العمل اليومي لتحديد مخاطر نفاد الأصناف ونقاط التعطّل." } },
+    { name: { en: "Data training", ar: "التدريب على تحليل البيانات" }, detail: { en: "Teach SQL, Power BI, and Python through hands-on data projects for students and professionals.", ar: "أدرّس SQL وPower BI وPython للطلاب والمهنيين من خلال مشروعات تطبيقية على البيانات." } }
+  ],
+
+  // 11. WORKING WITH OTHERS / مهارات العمل مع الآخرين
+  workingSkills: [
+    { name: { en: "Communicating with stakeholders", ar: "التواصل مع أصحاب المصلحة" }, detail: { en: "Prepare monthly stakeholder reports from validated data and give service center teams a clear view of their KPIs.", ar: "أعدّ تقارير شهرية لأصحاب المصلحة من بيانات مُراجَعة، وأقدّم لفرق مراكز الخدمة صورة واضحة عن مؤشرات أدائها." } },
+    { name: { en: "Coordinating across teams", ar: "التنسيق بين الفرق" }, detail: { en: "Coordinated daily spare parts operations and work with business and technical teams on data workflows and reporting.", ar: "نسّقت عمليات قطع الغيار اليومية، وأعمل مع الفرق الفنية وفرق الأعمال على سير عمل البيانات والتقارير." } },
+    { name: { en: "Teaching technical topics", ar: "شرح الموضوعات التقنية" }, detail: { en: "Teach data skills through practical projects and have delivered data analytics lectures in university and academy settings.", ar: "أدرّس مهارات البيانات عبر مشروعات تطبيقية وقدّمت محاضرات في تحليل البيانات في الجامعة والأكاديميات." } }
+  ],
+
+  // 12. PAGE LABELS / عناوين وأزرار الصفحة
   labels: {
     skip: { en: "Skip to content", ar: "الانتقال إلى المحتوى" },
     work: { en: "Projects", ar: "المشروعات" }, experience: { en: "Experience", ar: "الخبرة" },
-    stack: { en: "Tools", ar: "الأدوات" }, contact: { en: "Contact", ar: "التواصل" },
+    stack: { en: "Skills", ar: "المهارات" }, contact: { en: "Contact", ar: "التواصل" },
     view: { en: "Explore projects", ar: "تصفّح المشروعات" }, email: { en: "Email me", ar: "راسلني بالبريد" },
     system: { en: "FROM INPUT TO INSIGHT", ar: "من مصدر البيانات إلى القرار" },
     workHeading: { en: "Selected projects", ar: "مشروعات مختارة" },
     workIntro: { en: "What I built and what each project made possible.", ar: "ما بنيته والنتيجة التي أتاحها كل مشروع." },
     result: { en: "Outcome", ar: "النتيجة" }, link: { en: "Open project", ar: "فتح المشروع" },
     expHeading: { en: "Experience & teaching", ar: "الخبرة والتدريس" },
-    stackHeading: { en: "My toolkit", ar: "الأدوات والمهارات" },
+    stackHeading: { en: "Technical skills", ar: "المهارات التقنية" },
     contactHeading: { en: "Let’s talk data.", ar: "لنتحدّث عن البيانات." },
     about: { en: "About", ar: "نبذة" }, aboutHeading: { en: "What I do", ar: "ماذا أعمل؟" },
     credentials: { en: "Background", ar: "المؤهلات" }, credentialsHeading: { en: "Education & credentials", ar: "التعليم والمؤهلات" },
     education: { en: "Education", ar: "التعليم" }, awards: { en: "Honors & awards", ar: "التكريم والجوائز" },
     certifications: { en: "Certifications", ar: "الشهادات" }, languages: { en: "Languages", ar: "اللغات" },
     portrait: { en: "PORTRAIT", ar: "الصورة الشخصية" }, photoPending: { en: "Photo to be added", ar: "الصورة ستُضاف لاحقًا" },
+    services: { en: "Services", ar: "الخدمات" }, serviceHeading: { en: "What I can help with", ar: "كيف أقدر أساعدك؟" },
+    serviceIntro: { en: "Available for remote projects and training.", ar: "متاح للمشروعات والتدريب عن بُعد." },
+    workingHeading: { en: "How I work with people", ar: "كيف أعمل مع الآخرين" },
     back: { en: "Back to top", ar: "العودة إلى الأعلى" }
   }
 };

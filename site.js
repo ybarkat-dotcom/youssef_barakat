@@ -65,7 +65,7 @@
     root.innerHTML = `<a class="skip" href="#main">${l('skip')}</a>
       <header class="top" id="top"><div class="wrap top-row">
         <a class="identity" href="#top"><bdi class="monogram">${t(c.brand)}<i></i></bdi><span>${t(c.name)}</span></a>
-        <nav class="nav" aria-label="${lang==='ar'?'التنقل':'Navigation'}"><a href="#about">${l('about')}</a><a href="#work">${l('work')}</a><a href="#experience">${l('experience')}</a><a href="#stack">${l('stack')}</a><a href="#contact">${l('contact')}</a></nav>
+        <nav class="nav" aria-label="${lang==='ar'?'التنقل':'Navigation'}"><a href="#services">${l('services')}</a><a class="nav-extra" href="#about">${l('about')}</a><a href="#work">${l('work')}</a><a href="#experience">${l('experience')}</a><a href="#stack">${l('stack')}</a><a class="nav-extra" href="#credentials">${l('credentials')}</a><a href="#contact">${l('contact')}</a></nav>
         <div class="lang" aria-label="Language / اللغة" dir="ltr"><a data-lang="en" href="?lang=en" lang="en" ${lang==='en'?'aria-current="true"':''}>EN</a><a data-lang="ar" href="?lang=ar" lang="ar" ${lang==='ar'?'aria-current="true"':''}>عربي</a></div>
       </div></header>
       <main id="main" class="wrap">
@@ -75,26 +75,34 @@
           <h1 id="hero-title">${t(c.name)}<span class="period" aria-hidden="true">.</span></h1>
           <p class="pitch">${t(c.hero.pitch)}</p>
           <p class="intro">${t(c.hero.intro)}</p>
-          <div class="actions"><a class="button primary" href="#work">${l('view')}${arr}</a><a class="button ghost" href="#contact">${l('contact')}</a></div>
+          <div class="actions"><a class="button primary" href="#services">${l('services')}${arr}</a><a class="button ghost" href="#contact">${l('contact')}</a></div>
         </div>${portrait()}</section>
-        <section id="about" class="chapter">${head('01','about','aboutHeading')}
+        <section id="services" class="chapter">${head('01','services','serviceHeading','serviceIntro')}
+          <div class="service-grid">${c.services.map((r,i)=>`<article class="panel service-panel" data-reveal><bdi class="stack-id" aria-hidden="true">/ 0${i+1}</bdi><h3>${t(r.name)}</h3><p class="muted">${t(r.detail)}</p></article>`).join('')}</div>
+        </section>
+        <section id="about" class="chapter">${head('02','about','aboutHeading')}
           <div class="about-grid"><div class="about-copy" data-reveal>${c.about.map(line=>`<p>${t(line)}</p>`).join('')}</div>${diagram()}</div>
         </section>
-        <section id="work" class="chapter">${head('02','work','workHeading','workIntro')}
+        <section id="work" class="chapter">${head('03','work','workHeading','workIntro')}
           <div class="project-grid">${c.projects.map((p,i)=>`<article class="project" data-reveal>
             <div class="project-cover ${esc(p.visual)}"><div class="project-id" aria-hidden="true"><bdi>${String(i+1).padStart(2,'0')}</bdi><span>${t(p.type)}</span></div><svg viewBox="0 0 132 58" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${marks[p.visual] || marks.pipeline}</svg></div>
             <div class="project-copy"><h3>${t(p.title)}</h3><p class="muted">${t(p.summary)}</p><p class="outcome"><span>${l('result')}</span>${t(p.outcome)}</p>${pills(p.tools)}${http(p.url)?`<a class="project-link" href="${http(p.url)}">${l('link')}${arr}</a>`:''}</div>
           </article>`).join('')}</div>
         </section>
-        <section id="experience" class="chapter">${head('03','experience','expHeading')}
+        <section id="experience" class="chapter">${head('04','experience','expHeading')}
           <div class="experience-grid">
             <article class="panel mismar" data-reveal><h3>${t(c.mismar.name)}</h3><p class="muted industry">${t(c.mismar.industry)}</p>
               <ol class="timeline" role="list">${c.mismar.roles.map(r=>`<li><h4>${t(r.title)}</h4><p class="role-date">${t(r.date)}</p><p class="muted">${t(r.detail)}</p></li>`).join('')}</ol>
             </article>
             <article class="panel teaching" data-reveal><h3><bdi>${t(c.teaching.name)}</bdi></h3><p class="role-date">${t(c.teaching.date)}</p><div class="metric"><bdi>${t(c.teaching.count)}</bdi><span>${t(c.teaching.metric)}</span></div><h4>${t(c.teaching.role)}</h4><p class="muted">${t(c.teaching.detail)}</p></article>
           </div>
+          <div class="other-roles">${c.otherRoles.map(r=>`<article class="panel other-role" data-reveal><h3>${t(r.organization)}</h3><h4>${t(r.title)}</h4><p class="role-date">${t(r.date)}</p>${r.detail?`<p class="muted">${t(r.detail)}</p>`:''}</article>`).join('')}</div>
         </section>
-        <section id="credentials" class="chapter">${head('04','credentials','credentialsHeading')}
+        <section id="stack" class="chapter">${head('05','stack','stackHeading')}
+          <div class="stack-grid">${c.stack.map((s,i)=>`<article class="panel stack-panel" data-reveal><bdi class="stack-id" aria-hidden="true">/ 0${i+1}</bdi><h3>${t(s.name)}</h3><p class="muted">${t(s.detail)}</p><div class="skill-groups">${s.groups.map(g=>`<div><h4>${t(g.name)}</h4><ul>${g.items.map(x=>`<li><bdi>${t(x)}</bdi></li>`).join('')}</ul></div>`).join('')}</div></article>`).join('')}</div>
+          <aside class="panel working-panel" data-reveal><h3>${l('workingHeading')}</h3><div class="working-grid">${c.workingSkills.map(s=>`<div><h4>${t(s.name)}</h4><p class="muted">${t(s.detail)}</p></div>`).join('')}</div></aside>
+        </section>
+        <section id="credentials" class="chapter">${head('06','credentials','credentialsHeading')}
           <div class="credential-grid">
             <article class="panel credential-education" data-reveal>
               <p class="index"><bdi>01</bdi><span></span>${l('education')}</p>
@@ -112,8 +120,7 @@
             </article>
           </div>
         </section>
-        <section id="stack" class="chapter">${head('05','stack','stackHeading')}<div class="stack-grid">${c.stack.map((s,i)=>`<article class="panel stack-panel" data-reveal><bdi class="stack-id" aria-hidden="true">/ 0${i+1}</bdi><h3>${t(s.name)}</h3>${pills(s.tools)}</article>`).join('')}</div></section>
-        <section id="contact" class="chapter">${head('06','contact','contactHeading')}
+        <section id="contact" class="chapter">${head('07','contact','contactHeading')}
           <div class="contact-panel panel" data-reveal><div><p class="availability"><span class="dot" aria-hidden="true"></span>${t(c.hero.availability)}</p><p class="muted region">${t(c.hero.region)}</p><p class="contact-note">${t(c.contact.note)}</p><div class="actions"><a class="button primary" href="${mail}">${l('email')}${arr}</a>${social}</div></div>
           <address><a href="${mail}"><bdi>${t(c.contact.email)}</bdi></a><a href="${tel}"><bdi dir="ltr">${t(c.contact.phone)}</bdi></a></address></div>
         </section>
