@@ -20,6 +20,14 @@ window.PORTFOLIO = {
     credentials: { img: "art-credentials.webp", alt: { en: "Illustration of Youssef Barakat holding a certificate with a small ribbon", ar: "رسم ليوسف بركات يحمل شهادة بشريط صغير" } },
     contact: { img: "art-contact.webp", alt: { en: "Illustration of Youssef Barakat waving with one hand and holding out a card with the other", ar: "رسم ليوسف بركات يلوّح بيده ويقدّم بطاقة باليد الأخرى" } }
   },
+  // MOTION / الحركة: gentle movement on the drawings. Set any one to false to switch it off.
+  // heroChart needs the dashboard still in his hand in portrait.webp;
+  // serviceCards needs portrait-services.webp with the three cards cut out into svc-card-*.webp.
+  motion: {
+    heroFloat: true,    // the hero drawing breathes slowly up and down
+    heroChart: true,    // the bars in the dashboard he holds fill in, on a loop
+    serviceCards: true  // the floating cards in the services drawing drift, each on its own timing
+  },
   // CV: the PDF that the Download CV buttons open. Keep it at this path in the site.
   resume: "assets/resume/Youssef_Barakat_CV.pdf",
   hero: {

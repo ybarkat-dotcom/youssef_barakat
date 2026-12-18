@@ -24,6 +24,22 @@
     const src = /^[\w.-]+\.(?:jpe?g|png|webp|avif)$/i.test(item.img || '') ? esc(item.img) : '';
     return src ? `<figure class="section-figure"><img src="${src}" alt="${t(item.alt)}" width="720" height="405" loading="lazy" decoding="async"></figure>` : '';
   };
+  const M = c.motion || {};
+  // Live bars over the dashboard he holds. Three masks paint out the drawn bars,
+  // three rects redraw them so they can fill in. Coordinates are pixels of portrait.webp.
+  const heroBars = () => `<svg class="hero-bars" viewBox="0 0 620 652" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <g fill="#18191b"><rect x="75" y="218" width="16" height="25"/><rect x="93" y="208" width="17" height="35"/><rect x="112" y="196" width="17" height="47"/></g>
+          <rect class="hbar h1" x="77" y="220" width="12" height="20" rx="2"/>
+          <rect class="hbar h2" x="95" y="210" width="13" height="30" rx="2"/>
+          <rect class="hbar h3" x="114" y="198" width="13" height="42" rx="2"/>
+        </svg>`;
+  // The three cards that float clear of him in the services drawing are separate files,
+  // so each one can drift on its own timing. Coordinates are pixels of portrait-services.webp.
+  const svcCards = src => (M.serviceCards === false || src !== 'portrait-services.webp') ? '' : `<svg class="svc-cards" viewBox="0 0 700 890" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <g class="svc-drift d1"><image href="svc-card-1.webp" x="42" y="143" width="160" height="140"/></g>
+          <g class="svc-drift d2"><image href="svc-card-2.webp" x="478" y="129" width="146" height="140"/></g>
+          <g class="svc-drift d3"><image href="svc-card-3.webp" x="585" y="248" width="106" height="102"/></g>
+        </svg>`;
   const head = (number,label,title,desc='',art='') => `<header class="section-head" data-reveal>${sectionArt(art)}<p class="index"><bdi>${number}</bdi><span></span>${l(label)}</p><h2>${l(title)}</h2>${desc?`<p class="muted">${l(desc)}</p>`:''}</header>`;
   const diagram = () => `<figure class="diagram" aria-hidden="true">
     <div class="diagram-bar"><span class="dot"></span>${l('system')}<span class="diag-ref" dir="ltr">YB / 01</span></div>
@@ -54,7 +70,7 @@
           <g class="data-glint" stroke="#ffab79" stroke-width="1.4"><path d="M65 61h9m-4.5-4.5v9m309 172h9m-4.5-4.5v9"/></g>
         </svg>
         <div class="portrait-placeholder" aria-hidden="true"><bdi>${t(c.brand)}<i>.</i></bdi><span>${l('photoPending')}</span></div>
-        ${image ? `<img class="portrait-image" src="${esc(image)}" alt="${lang==='ar'?'رسم توضيحي ليوسف بركات':`Illustrated portrait of ${t(c.name)}`}" decoding="async">` : ''}
+        ${image ? `<div class="portrait-art${M.heroFloat === false ? ' no-float' : ''}"><img class="portrait-image" src="${esc(image)}" alt="${lang==='ar'?'رسم توضيحي ليوسف بركات':`Illustrated portrait of ${t(c.name)}`}" decoding="async">${M.heroChart === false ? '' : heroBars()}</div>` : ''}
       </div>
       <figcaption class="portrait-credit"><span>${t(c.name)}</span><span>${t(c.hero.region)}</span></figcaption>
     </figure>`;
@@ -87,7 +103,7 @@
           <p class="intro">${t(c.hero.intro)}</p>
           <div class="actions"><a class="button primary" href="#work">${l('view')}${arr}</a><a class="button ghost" href="#contact">${l('contact')}</a>${cvButton}</div>
         </div>${portrait()}</section>
-        <section id="services" class="chapter"><header class="section-head services-head" data-reveal><div class="diagram-bar"><span class="dot"></span>${l('servicesFigure')}<span class="diag-ref" dir="ltr">YB / 02</span></div><div class="services-body"><div class="services-copy"><p class="index"><bdi>01</bdi><span></span>${l('services')}</p><h2>${l('serviceHeading')}</h2><p class="muted">${l('serviceIntro')}</p></div>${servicesSrc?`<figure class="services-figure"><div class="services-shot"><img src="${servicesSrc}" alt="${lang==='ar'?'رسم توضيحي ليوسف بركات وبطاقات الخدمات تطفو فوق يديه':'Illustration of '+t(c.name)+' with service cards floating above his open hands'}" loading="lazy" decoding="async"></div></figure>`:''}</div></header>
+        <section id="services" class="chapter"><header class="section-head services-head" data-reveal><div class="diagram-bar"><span class="dot"></span>${l('servicesFigure')}<span class="diag-ref" dir="ltr">YB / 02</span></div><div class="services-body"><div class="services-copy"><p class="index"><bdi>01</bdi><span></span>${l('services')}</p><h2>${l('serviceHeading')}</h2><p class="muted">${l('serviceIntro')}</p></div>${servicesSrc?`<figure class="services-figure"><div class="services-shot"><div class="services-art"><img src="${servicesSrc}" alt="${lang==='ar'?'رسم توضيحي ليوسف بركات وبطاقات الخدمات تطفو فوق يديه':'Illustration of '+t(c.name)+' with service cards floating above his open hands'}" loading="lazy" decoding="async">${svcCards(servicesSrc)}</div></div></figure>`:''}</div></header>
           <div class="service-grid">${c.services.map((r,i)=>`<article class="panel service-panel" data-reveal><bdi class="stack-id" aria-hidden="true">/ 0${i+1}</bdi><h3>${t(r.name)}</h3><p class="muted">${t(r.detail)}</p></article>`).join('')}</div>
         </section>
         <section id="about" class="chapter">${head('02','about','aboutHeading','','about')}

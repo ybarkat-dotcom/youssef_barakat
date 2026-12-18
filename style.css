@@ -180,3 +180,28 @@ a:focus-visible,.button:focus-visible,.skip:focus-visible{outline:2px solid var(
 @media(min-width:840px){.services-body{grid-template-columns:minmax(0,1fr) 238px;padding-block-start:18px;padding-inline-start:26px}.services-head .diagram-bar{padding:12px 18px}}
 @media(min-width:840px){.contact-panel{grid-template-columns:1.4fr .95fr auto}}
 @media(min-width:620px){.contact-panel .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.contact-panel .actions .button{width:100%}}
+
+/* ---- MOTION: slow float, live bars, drifting cards, drawings rising on scroll ---- */
+.portrait-art{position:absolute;inset:0 0 -8px;visibility:hidden}
+.has-image .portrait-art{visibility:visible}
+.portrait-art:not(.no-float){animation:art-float 7.5s ease-in-out infinite alternate;will-change:transform}
+.portrait-art>*{position:absolute;inset:0;width:100%;height:100%}
+.hero-bars{padding:12px 0 0;box-sizing:border-box;pointer-events:none}
+.hbar{fill:#fb8303;transform-box:fill-box;transform-origin:50% 100%;animation:bar-rise 12s cubic-bezier(.33,.66,.3,1) infinite both}
+.hbar.h1{fill:#fa8c02;animation-delay:0s}.hbar.h2{animation-delay:.18s}.hbar.h3{fill:#fb5a01;animation-delay:.36s}
+@keyframes bar-rise{0%{transform:scaleY(.07)}18%,86%{transform:scaleY(1)}100%{transform:scaleY(.07)}}
+@keyframes art-float{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.services-art{position:absolute;inset:0}
+.svc-cards{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.svc-drift{animation:svc-drift 10s ease-in-out infinite alternate}
+.d1{--dx:6px;--dy:-7px;animation-duration:9.5s;animation-delay:-1.4s}
+.d2{--dx:-7px;--dy:5px;animation-duration:11.5s;animation-delay:-4.2s}
+.d3{--dx:5px;--dy:8px;animation-duration:13.5s;animation-delay:-7.6s}
+@keyframes svc-drift{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+@keyframes art-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  .section-figure img{opacity:0}
+  .section-head.enter .section-figure img{animation:art-in .7s cubic-bezier(.2,.7,.3,1) both}
+  .services-art{opacity:0}
+  .services-head.enter .services-art{animation:art-in .7s cubic-bezier(.2,.7,.3,1) .05s both}
+}
