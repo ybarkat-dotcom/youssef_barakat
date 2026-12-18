@@ -19,7 +19,12 @@
     segments: '<circle cx="33" cy="30" r="19"/><path d="M33 11v19l14 13M33 30l-19 6M65 16h49m-49 14h37m-37 14h22"/><path d="M65 12v8m0 6v8m0 6v8" stroke-width="3"/>'
   };
   const pills = list => `<ul class="pills" role="list">${list.map(item => `<li><bdi>${t(item)}</bdi></li>`).join('')}</ul>`;
-  const head = (number,label,title,desc='') => `<header class="section-head" data-reveal><p class="index"><bdi>${number}</bdi><span></span>${l(label)}</p><h2>${l(title)}</h2>${desc?`<p class="muted">${l(desc)}</p>`:''}</header>`;
+  const sectionArt = key => {
+    const item = (c.sectionArt && c.sectionArt[key]) || {};
+    const src = /^[\w.-]+\.(?:jpe?g|png|webp|avif)$/i.test(item.img || '') ? esc(item.img) : '';
+    return src ? `<figure class="section-figure"><img src="${src}" alt="${t(item.alt)}" width="720" height="405" loading="lazy" decoding="async"></figure>` : '';
+  };
+  const head = (number,label,title,desc='',art='') => `<header class="section-head" data-reveal>${sectionArt(art)}<p class="index"><bdi>${number}</bdi><span></span>${l(label)}</p><h2>${l(title)}</h2>${desc?`<p class="muted">${l(desc)}</p>`:''}</header>`;
   const diagram = () => `<figure class="diagram" aria-hidden="true">
     <div class="diagram-bar"><span class="dot"></span>${l('system')}<span class="diag-ref" dir="ltr">YB / 01</span></div>
     <div class="diagram-body">
@@ -85,16 +90,16 @@
         <section id="services" class="chapter"><header class="section-head services-head" data-reveal><div class="diagram-bar"><span class="dot"></span>${l('servicesFigure')}<span class="diag-ref" dir="ltr">YB / 02</span></div><div class="services-body"><div class="services-copy"><p class="index"><bdi>01</bdi><span></span>${l('services')}</p><h2>${l('serviceHeading')}</h2><p class="muted">${l('serviceIntro')}</p></div>${servicesSrc?`<figure class="services-figure"><div class="services-shot"><img src="${servicesSrc}" alt="${lang==='ar'?'رسم توضيحي ليوسف بركات وبطاقات الخدمات تطفو فوق يديه':'Illustration of '+t(c.name)+' with service cards floating above his open hands'}" loading="lazy" decoding="async"></div></figure>`:''}</div></header>
           <div class="service-grid">${c.services.map((r,i)=>`<article class="panel service-panel" data-reveal><bdi class="stack-id" aria-hidden="true">/ 0${i+1}</bdi><h3>${t(r.name)}</h3><p class="muted">${t(r.detail)}</p></article>`).join('')}</div>
         </section>
-        <section id="about" class="chapter">${head('02','about','aboutHeading')}
+        <section id="about" class="chapter">${head('02','about','aboutHeading','','about')}
           <div class="about-grid"><div class="about-copy" data-reveal>${c.about.map(line=>`<p>${t(line)}</p>`).join('')}</div>${diagram()}</div>
         </section>
-        <section id="work" class="chapter">${head('03','work','workHeading','workIntro')}
+        <section id="work" class="chapter">${head('03','work','workHeading','workIntro','projects')}
           <div class="project-grid">${c.projects.map((p,i)=>`<article class="project" data-reveal>
             <div class="project-cover ${esc(p.visual)}"><div class="project-id" aria-hidden="true"><bdi>${String(i+1).padStart(2,'0')}</bdi><span>${t(p.type)}</span></div><svg viewBox="0 0 132 58" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${marks[p.visual] || marks.pipeline}</svg></div>
             <div class="project-copy"><h3>${t(p.title)}</h3><p class="muted">${t(p.summary)}</p><p class="outcome"><span>${l('result')}</span>${t(p.outcome)}</p>${pills(p.tools)}${http(p.url)?`<a class="project-link" href="${http(p.url)}">${l('link')}${arr}</a>`:''}</div>
           </article>`).join('')}</div>
         </section>
-        <section id="experience" class="chapter">${head('04','experience','expHeading')}
+        <section id="experience" class="chapter">${head('04','experience','expHeading','','experience')}
           <div class="experience-grid">
             <article class="panel mismar" data-reveal><h3>${t(c.mismar.name)}</h3><p class="muted industry">${t(c.mismar.industry)}</p>
               <ol class="timeline" role="list">${c.mismar.roles.map(r=>`<li><h4>${t(r.title)}</h4><p class="role-date">${t(r.date)}</p><p class="muted">${t(r.detail)}</p></li>`).join('')}</ol>
@@ -103,11 +108,11 @@
           </div>
           <div class="other-roles">${c.otherRoles.map(r=>`<article class="panel other-role" data-reveal><h3>${t(r.organization)}</h3><h4>${t(r.title)}</h4><p class="role-date">${t(r.date)}</p>${r.detail?`<p class="muted">${t(r.detail)}</p>`:''}</article>`).join('')}</div>
         </section>
-        <section id="stack" class="chapter">${head('05','stack','stackHeading')}
+        <section id="stack" class="chapter">${head('05','stack','stackHeading','','skills')}
           <div class="stack-grid">${c.stack.map((s,i)=>`<article class="panel stack-panel" data-reveal><bdi class="stack-id" aria-hidden="true">/ 0${i+1}</bdi><h3>${t(s.name)}</h3><p class="muted">${t(s.detail)}</p><div class="skill-groups">${s.groups.map(g=>`<div><h4>${t(g.name)}</h4><ul>${g.items.map(x=>`<li><bdi>${t(x)}</bdi></li>`).join('')}</ul></div>`).join('')}</div></article>`).join('')}</div>
           <aside class="panel working-panel" data-reveal><h3>${l('workingHeading')}</h3><div class="working-grid">${c.workingSkills.map(s=>`<div><h4>${t(s.name)}</h4><p class="muted">${t(s.detail)}</p></div>`).join('')}</div></aside>
         </section>
-        <section id="credentials" class="chapter">${head('06','credentials','credentialsHeading')}
+        <section id="credentials" class="chapter">${head('06','credentials','credentialsHeading','','credentials')}
           <div class="credential-grid">
             <article class="panel credential-education" data-reveal>
               <p class="index"><bdi>01</bdi><span></span>${l('education')}</p>
@@ -125,7 +130,7 @@
             </article>
           </div>
         </section>
-        <section id="contact" class="chapter">${head('07','contact','contactHeading')}
+        <section id="contact" class="chapter">${head('07','contact','contactHeading','','contact')}
           <div class="contact-panel panel" data-reveal><div><p class="availability"><span class="dot" aria-hidden="true"></span>${t(c.hero.availability)}</p><p class="muted region">${t(c.hero.region)}</p><p class="contact-note">${t(c.contact.note)}</p><div class="actions"><a class="button primary" href="${mail}">${l('email')}${arr}</a>${cvButton}${social}</div></div>
           <address><a href="${mail}"><bdi>${t(c.contact.email)}</bdi></a><a href="${tel}"><bdi dir="ltr">${t(c.contact.phone)}</bdi></a></address></div>
         </section>

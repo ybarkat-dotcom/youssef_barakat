@@ -46,6 +46,9 @@ p,h1,h2,h3,h4,figure{margin:0}
 .diagram-steps div+div{border-inline-start:1px solid #47372a}.diagram-steps bdi{font:700 .69rem var(--mono);color:var(--orange)}
 .chapter{padding-block:43px;border-block-end:1px solid var(--line);scroll-margin-block-start:14px}
 .section-head{margin-block-end:20px}
+.section-figure{margin:0 0 12px;width:100%;max-width:340px}
+.section-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;filter:drop-shadow(0 8px 22px #0004);-webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+@media(max-width:619px){.section-figure{margin-block-end:10px;max-width:min(100%,340px)}}
 .index{color:var(--orange);display:flex;align-items:center;gap:8px;text-transform:uppercase}.index span{width:17px;height:1px;background:#aa643e}.index bdi{font-family:var(--mono)}
 .section-head h2{font-size:clamp(1.85rem,6vw,3.15rem);line-height:1.12;letter-spacing:-.058em;margin-block:7px 5px;text-wrap:balance}
 .section-head .muted{font-size:.96rem}

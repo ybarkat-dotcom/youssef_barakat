@@ -10,6 +10,16 @@ window.PORTFOLIO = {
   photo: "portrait.webp",
   // SERVICES ILLUSTRATION: the second drawing used beside the services intro.
   photoServices: "portrait-services.webp",
+  // SECTION ART: one drawing sits above each section heading. Same character, same style.
+  // Set img to "" to hide a section's drawing. Files are 16:9 with a transparent background.
+  sectionArt: {
+    projects: { img: "art-projects.webp", alt: { en: "Illustration of Youssef Barakat holding an open folder with project cards fanning out of it", ar: "رسم ليوسف بركات يفتح ملفًا وتتطاير منه بطاقات المشروعات" } },
+    about: { img: "art-about.webp", alt: { en: "Illustration of Youssef Barakat seated at his desk, thinking, with a notebook and a laptop in front of him", ar: "رسم ليوسف بركات جالسًا إلى مكتبه يفكّر، وأمامه دفتر وحاسوب" } },
+    experience: { img: "art-experience.webp", alt: { en: "Illustration of Youssef Barakat beside a rising staircase, one hand indicating it", ar: "رسم ليوسف بركات بجانب سلّم صاعد وهو يشير إليه" } },
+    skills: { img: "art-skills.webp", alt: { en: "Illustration of Youssef Barakat with abstract data and code symbols orbiting around him", ar: "رسم ليوسف بركات تدور حوله رموز البيانات والبرمجة" } },
+    credentials: { img: "art-credentials.webp", alt: { en: "Illustration of Youssef Barakat holding a certificate with a small ribbon", ar: "رسم ليوسف بركات يحمل شهادة بشريط صغير" } },
+    contact: { img: "art-contact.webp", alt: { en: "Illustration of Youssef Barakat waving with one hand and holding out a card with the other", ar: "رسم ليوسف بركات يلوّح بيده ويقدّم بطاقة باليد الأخرى" } }
+  },
   // CV: the PDF that the Download CV buttons open. Keep it at this path in the site.
   resume: "assets/resume/Youssef_Barakat_CV.pdf",
   hero: {
