@@ -478,19 +478,165 @@
 
 })();
 
-/* The hero field: drifting nodes and the lines between them, drawn on one
-   canvas with no library. It stops when the hero is off screen or the tab is
-   hidden, draws a single still frame when motion is reduced or the device is
-   slow, and never touches the DOM while it runs. */
+/* The hero field: quiet marks from the work itself, drawn on one canvas with
+   no library. Small bar groups, tables, axes, trend lines, brackets and arrows,
+   pre-rendered once into two tiles and repeated as patterns, so a frame costs
+   two fills instead of a hundred paths. It stops when the hero is off screen or
+   the tab is hidden, draws a single still frame when motion is reduced or the
+   device is slow, and never touches the DOM while it runs. */
 (function () {
   var field = document.querySelector('.hero-field');
   if (!field || !field.getContext) return;
   var ctx = field.getContext('2d');
   var host = field.parentNode;
-  var nodes = [], raf = 0, live = false, w = 0, h = 0, dpr = 1;
+  var raf = 0, live = false, w = 0, h = 0, dpr = 1, tile = 0;
+  var patFar = null, patNear = null, last = 0, mask = null;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     || (navigator.connection && navigator.connection.saveData)
     || (navigator.hardwareConcurrency || 8) <= 2;
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function makeTile(size, alpha, heavy) {
+    var c = document.createElement('canvas');
+    c.width = c.height = Math.round(size * dpr);
+    var g = c.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.lineWidth = 1;
+    var W = 'rgba(255,255,255,' + alpha + ')';
+    var B = 'rgba(125,158,255,' + Math.min(1, alpha * 1.9) + ')';
+
+    function bars(x, y, n) {
+      var bw = heavy ? 6 : 4, gap = 3, i, hh;
+      for (i = 0; i < n; i++) {
+        hh = rnd(7, heavy ? 30 : 20);
+        g.fillStyle = i === n - 1 ? B : W;
+        g.fillRect(x + i * (bw + gap), y - hh, bw, hh);
+      }
+      g.fillStyle = W;
+      g.fillRect(x, y + 3, n * (bw + gap) - gap, 1);
+    }
+
+    function table(x, y, cols, rows) {
+      var cw = heavy ? 28 : 20, ch = heavy ? 12 : 9, i;
+      g.strokeStyle = W;
+      for (i = 0; i <= rows; i++) {
+        g.beginPath(); g.moveTo(x, y + i * ch + .5); g.lineTo(x + cols * cw, y + i * ch + .5); g.stroke();
+      }
+      for (i = 0; i <= cols; i++) {
+        g.beginPath(); g.moveTo(x + i * cw + .5, y); g.lineTo(x + i * cw + .5, y + rows * ch); g.stroke();
+      }
+      g.fillStyle = B;
+      g.fillRect(x + 1, y + 1, cols * cw - 1, ch - 1);
+    }
+
+    function axes(x, y, ww, hh, ticks) {
+      g.strokeStyle = W;
+      g.beginPath(); g.moveTo(x + .5, y); g.lineTo(x + .5, y + hh); g.lineTo(x + ww, y + hh); g.stroke();
+      for (var i = 1; i <= ticks; i++) {
+        var yy = y + hh - (hh / (ticks + 1)) * i;
+        g.beginPath(); g.moveTo(x, yy + .5); g.lineTo(x + ww, yy + .5); g.stroke();
+        g.beginPath(); g.moveTo(x - 3, yy + .5); g.lineTo(x + .5, yy + .5); g.stroke();
+      }
+    }
+
+    function trend(x, y, ww, hh) {
+      var n = 6, i, px = x, py = y + hh;
+      g.strokeStyle = B;
+      g.beginPath(); g.moveTo(x, py);
+      for (i = 1; i <= n; i++) {
+        px = x + (ww / n) * i;
+        py = y + hh - hh * (i / n) * rnd(.5, 1.05);
+        g.lineTo(px, py);
+      }
+      g.stroke();
+      g.fillStyle = B;
+      g.beginPath(); g.arc(px, py, heavy ? 2 : 1.5, 0, 6.2832); g.fill();
+    }
+
+    function bracket(x, y, hh) {
+      g.strokeStyle = W;
+      g.beginPath(); g.moveTo(x + 5, y); g.lineTo(x, y); g.lineTo(x, y + hh); g.lineTo(x + 5, y + hh); g.stroke();
+    }
+
+    function arrow(x, y, ww) {
+      g.strokeStyle = W;
+      g.beginPath(); g.moveTo(x, y + .5); g.lineTo(x + ww, y + .5); g.stroke();
+      g.beginPath(); g.moveTo(x + ww - 4, y - 3.5); g.lineTo(x + ww, y + .5); g.lineTo(x + ww - 4, y + 4.5); g.stroke();
+    }
+
+    /* one mark per cell of a grid, so nothing piles up */
+    var cols = 3, rows = 4, cx, cy, kind, i, j, x, y;
+    for (i = 0; i < cols; i++) {
+      for (j = 0; j < rows; j++) {
+        if (Math.random() < .28) continue;
+        cx = (size / cols) * i; cy = (size / rows) * j;
+        x = cx + rnd(6, size / cols - 34); y = cy + rnd(20, size / rows - 8);
+        kind = Math.floor(rnd(0, 6));
+        if (kind === 0) bars(x, y, Math.round(rnd(3, 5)));
+        else if (kind === 1) table(x, y, 3, 3);
+        else if (kind === 2) axes(x + 3, y - 22, heavy ? 46 : 34, 30, 3);
+        else if (kind === 3) trend(x, y - 20, heavy ? 54 : 40, 26);
+        else if (kind === 4) bracket(x, y - 14, 24);
+        else arrow(x, y, heavy ? 34 : 24);
+      }
+    }
+    return c;
+  }
+
+  function build() {
+    tile = w < 620 ? 380 : 600;
+    patFar = ctx.createPattern(makeTile(tile, .058, false), 'repeat');
+    patNear = ctx.createPattern(makeTile(tile, .115, true), 'repeat');
+
+    /* the marks thin out where the words are, so nothing competes with the type */
+    var narrow = w < 760;
+    var cx = narrow ? w * 0.5 : w * 0.33;
+    var cy = narrow ? h * 0.34 : h * 0.50;
+    var r = narrow ? Math.max(w * 0.58, h * 0.52) : Math.max(w * 0.52, h * 0.68);
+    mask = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    mask.addColorStop(0, narrow ? 'rgba(0,0,0,.40)' : 'rgba(0,0,0,.58)');
+    mask.addColorStop(.55, narrow ? 'rgba(0,0,0,.14)' : 'rgba(0,0,0,.26)');
+    mask.addColorStop(1, 'rgba(0,0,0,0)');
+  }
+
+  function fade() {
+    if (!mask) return;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = mask;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function paint(pat, ox, oy, a) {
+    if (!pat) return;
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.translate(ox, oy);
+    ctx.fillStyle = pat;
+    ctx.fillRect(-ox - tile, -oy - tile, w + tile * 2, h + tile * 2);
+    ctx.restore();
+  }
+
+  function still() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    paint(patFar, 0, 0, 1);
+    paint(patNear, 0, 0, 1);
+    fade();
+  }
+
+  function frame(now) {
+    if (now - last < 33) { raf = window.requestAnimationFrame(frame); return; }
+    last = now;
+    var t = now / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    paint(patFar, (-t * 1.1) % tile, (-t * 0.4) % tile, 1);
+    paint(patNear, (-t * 2.2) % tile, (-t * 0.8) % tile, .74 + .26 * Math.sin(t / 7));
+    fade();
+    raf = window.requestAnimationFrame(frame);
+  }
 
   function size() {
     var r = host.getBoundingClientRect();
@@ -502,50 +648,14 @@
     field.style.width = w + 'px';
     field.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var count = w < 620 ? 18 : 32, i;
-    nodes = [];
-    for (i = 0; i < count; i++) {
-      nodes.push({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16,
-        r: Math.random() * 1.3 + 0.8
-      });
-    }
+    build();
   }
 
-  function draw(move) {
-    ctx.clearRect(0, 0, w, h);
-    var i, j, a, b, dx, dy, d2, lim = 130 * 130;
-    ctx.fillStyle = 'rgba(143,176,255,.55)';
-    for (i = 0; i < nodes.length; i++) {
-      a = nodes[i];
-      if (move) {
-        a.x += a.vx; a.y += a.vy;
-        if (a.x < 0 || a.x > w) a.vx = -a.vx;
-        if (a.y < 0 || a.y > h) a.vy = -a.vy;
-      }
-      ctx.beginPath();
-      ctx.arc(a.x, a.y, a.r, 0, 6.2832);
-      ctx.fill();
-    }
-    ctx.strokeStyle = 'rgba(143,176,255,.10)';
-    ctx.lineWidth = 1;
-    for (i = 0; i < nodes.length; i++) {
-      a = nodes[i];
-      for (j = i + 1; j < nodes.length; j++) {
-        b = nodes[j];
-        dx = a.x - b.x; dy = a.y - b.y; d2 = dx * dx + dy * dy;
-        if (d2 < lim) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-      }
-    }
-  }
-
-  function loop() { draw(true); raf = window.requestAnimationFrame(loop); }
-  function start() { if (raf || calm || !live) return; raf = window.requestAnimationFrame(loop); }
+  function start() { if (raf || calm || !live) return; last = 0; raf = window.requestAnimationFrame(frame); }
   function stop() { if (raf) { window.cancelAnimationFrame(raf); raf = 0; } }
 
   size();
-  draw(false);
+  still();
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
@@ -561,7 +671,7 @@
   var t;
   window.addEventListener('resize', function () {
     clearTimeout(t);
-    t = window.setTimeout(function () { size(); draw(false); if (live && !calm) start(); }, 200);
+    t = window.setTimeout(function () { size(); still(); if (live && !calm) start(); }, 200);
   });
 })();
 </script>

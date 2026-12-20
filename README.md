@@ -73,3 +73,18 @@ Everything that uses it derives from it: the hover shade, the chip tint and the
 light in the moving background. It appears in five places only — the available
 dot, the numbers in the hero and the stats band, the primary button, the case
 numbers, and the background light. Every other element is paper, ink or grey.
+
+## Colour and the hero background
+
+The whole page is dark, one navy family: the page `#080f22`, the alternating section
+band `#0f1b3b`, cards and case studies `#111d3e`, hero `#0d1a3a`, contact and footer
+`#0b1636`. Text is light on dark at every size; there is no white or near-white field
+anywhere except his own portrait and the real screenshot. Sections are separated by
+shade, not by a light band.
+
+The hero canvas draws marks from the work itself: small bar groups, tables, axes, trend
+lines, brackets and arrows, pre-rendered once into two tiles and repeated as patterns,
+so a frame costs two fills. It pauses when the hero is off screen or the tab is hidden,
+draws one still frame under reduced motion, save-data or two cores or fewer, and a soft
+radial mask keeps the marks away from the words. To change the marks, edit
+`makeTile()` in the script at the bottom of `index.html`.
