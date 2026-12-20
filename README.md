@@ -1,51 +1,75 @@
-# Youssef Barakat - Software Engineer & Data Scientist Portfolio
+# Youssef Barakat portfolio site
 
-This is a complete, modern, production-ready personal portfolio website built exclusively using **HTML5, CSS3, and Vanilla JavaScript (ES6)**.
+Static site: one HTML page, one stylesheet, one small script block, no frameworks, no fonts to download, no trackers.
 
-## Features
+```
+index.html                    the page
+style.css                     all styles
+assets/portrait.jpg|webp      his photo (720×960, 3:4)
+assets/Youssef_Barakat_CV.pdf his CV, wired to the Download CV buttons
+```
 
-- **Dark Mode by Default**: Easily switch between dark and light themes with preference saved in `localStorage`.
-- **Responsive Design**: fully adapted for Mobile, Tablet, Laptop, Desktop, and 4K Screens using CSS Grid and Flexbox.
-- **Glassmorphism**: Beautiful modern transparent cards with blur effects.
-- **Animations**:
-  - CSS Keyframe floating background shapes
-  - Custom Typewriter text effect using Vanilla JS
-  - Intersection Observer API for scroll reveal animations
-  - Animated CSS Progress bars
-- **SEO & Accessibility**: Semantic HTML structure, meta tags, and ARIA labels implemented.
-- **Modular Code**: Clean, well-commented, and maintainable structure. No CSS or JS frameworks used.
+Open `index.html` in a browser to see it. Nothing needs building.
 
-## Folder Structure
+## What to change, and where
 
-Portfolio/
-│
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-├── assets/
-│   ├── certificates/
-│   ├── img/
-│   │    └── youssef_avatar.jpg
-│   └── resume/
-│        └── Youssef_Barakat_CV_ATS.pdf
-└── README.md
+**Text** is all in `index.html`, in the section it belongs to. Sections are marked with
+`<!-- ============ NAME ============ -->` comments.
 
-## How to Use
+**The three case studies** are `<article class="case">` blocks. Each has three
+`case-cell` divs: Problem, What I built, What changed. Keep that shape; it is what
+makes them read as work rather than as a list of skills.
 
-1. Clone or download the repository.
-2. Ensure you add your resume file inside `assets/resume/` and name it `Youssef_Barakat_CV_ATS.pdf`.
-3. Ensure you add your profile picture inside `assets/img/` and name it `youssef_avatar.jpg`.
-4. Open `index.html` in your favorite modern web browser to view the portfolio.
+**Photo.** Replace `assets/portrait.jpg` (and `portrait.webp`) with a new studio shot at
+3:4. The frame does not crop faces; `object-position: 50% 12%` keeps the head in view if
+a replacement is wider.
 
-## Technologies Used
+**A real screenshot for a case.** Case 2 uses a YouTube thumbnail as proof. Cases 1 and 3
+have no public screenshot because the systems are internal. To add one, put the image in
+`assets/` and drop this into the case's `<aside class="case-side">`:
 
-* **HTML5**: Semantic tags, accessibility
-* **CSS3**: CSS Variables, Media Queries, CSS Grid, Flexbox, Keyframes, Transitions, Glassmorphism
-* **JavaScript (ES6)**: DOM Manipulation, Intersection Observer, LocalStorage, Event Listeners
+```html
+<figure class="shot"><img src="assets/mismar-dashboard.png" alt="Pricing dashboard" width="1200" height="750" loading="lazy"><figcaption>Pricing view, numbers blurred.</figcaption></figure>
+```
 
-## Author
+`.shot` needs no new CSS if the image is 16:10 or wider; it inherits the card width.
 
-**Youssef Barakat**
-Software Engineer, Data Scientist, Data Engineer, and Business Analyst
+**CV.** `assets/Youssef_Barakat_CV.pdf` is the two-page CV from the old site. Replace the
+file, keep the name, and every CV button keeps working.
+
+## Deploying (not done yet)
+
+The site is not deployed and the old GitHub Pages site is untouched. When the design is
+approved, publishing means replacing the files in the `youssef_barakat` repository
+(`https://github.com/ybarkat-dotcom/youssef_barakat`): `index.html`, `style.css`, `assets/`.
+Keep `CNAME`/settings as they are. Nothing else on that repository needs to change.
+
+## Performance and behaviour
+
+- First load: about 70 KB (HTML + CSS + WebP portrait), no webfonts, no blocking requests.
+- The YouTube thumbnail is lazy-loaded, so it costs nothing until the reader reaches it.
+- The moving background is two CSS layers animated on `transform` only (no layout, no
+  repaint). It pauses when the tab is hidden, and is switched off entirely for
+  `prefers-reduced-motion`, `saveData`, or a device reporting two cores or fewer.
+- Sections fade in on scroll through `IntersectionObserver`; with no JS, or if the
+  observer never fires, everything is visible (there is a 2-second fallback).
+- No horizontal scroll down to 320 px.
+
+## Where the facts came from
+
+Everything on the page is from his own material: the previous portfolio's `content.js`
+(roles, dates, certifications, awards, links), his CV PDF, and the YouTube lecture he
+cites in his own job applications (`youtu.be/YVEsYPGCaOM`). Nothing was rounded up and no
+employer, client, testimonial or metric was invented. The 2,500+ students figure is the
+one he settled on for public use.
+
+## The one colour
+
+The accent is a single line in `style.css` (line 17):
+
+    --accent:#1a3fd0;   /* deep blue | green #0f7a4e | warm orange #c2410c */
+
+Everything that uses it derives from it: the hover shade, the chip tint and the
+light in the moving background. It appears in five places only — the available
+dot, the numbers in the hero and the stats band, the primary button, the case
+numbers, and the background light. Every other element is paper, ink or grey.
