@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Youssef Barakat, Business Analyst &amp; Data Engineer</title>
 <meta name="description" content="Youssef Barakat builds the pipelines and dashboards a Riyadh automotive-parts business runs on, and has taught 2,500+ people to do the same. Business analysis, data engineering and BI, remote from Cairo.">
-<meta name="theme-color" content="#faf8f4">
+<meta name="theme-color" content="#0d1a3a">
 <link rel="canonical" href="https://ybarkat-dotcom.github.io/youssef_barakat/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2312141a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23faf8f4' text-anchor='middle'%3EYB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -16,7 +16,10 @@
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
-<div class="bg" aria-hidden="true"></div>
+
+<div class="band-hero">
+  <div class="bg" aria-hidden="true"></div>
+  <canvas class="hero-field" aria-hidden="true"></canvas>
 
 <header class="bar">
   <div class="wrap bar-in">
@@ -62,6 +65,18 @@
     </figure>
   </section>
 
+  <!-- ============ NUMBERS ============ -->
+  <section class="wrap numbers" aria-label="Key numbers">
+    <p class="cap">In numbers</p>
+    <dl class="stats" data-r>
+      <div class="stat"><dt>2,500+</dt><dd>students trained at Barakat Analytics</dd></div>
+      <div class="stat"><dt>3</dt><dd>roles at Mismar, from spare-parts operations to data engineering</dd></div>
+      <div class="stat"><dt>3</dt><dd>awards, including first place at Arab level, EISTEF 2025</dd></div>
+      <div class="stat"><dt>7</dt><dd>certifications, IBM, MCIT&nbsp;/&nbsp;DEPI, ITIDA and others</dd></div>
+    </dl>
+  </section>
+</div><!-- /band-hero -->
+
   <!-- ============ WORK ============ -->
   <section id="work" class="sec wrap">
     <div class="sec-head" data-r>
@@ -94,25 +109,34 @@
           </div>
         </div>
         <ul class="chips"><li>SQL</li><li>Python</li><li>Power BI</li><li>Excel</li></ul>
-        <!-- SHOT SLOT 1/3. Save the file as assets/shots/case-01-mismar.png (16:10, 1600px wide
-             or larger, PNG), delete these comment markers, and correct the caption
-             so it describes what the screenshot actually shows. The strongest single image on the page: the view a service centre opens itself. -->
-        <!--
-        <figure class="shot">
-          <a href="assets/shots/case-01-mismar.png" target="_blank" rel="noopener">
-            <img src="assets/shots/case-01-mismar.png" alt="Power BI dashboard of service-centre KPIs built for Mismar" width="1600" height="1000" loading="lazy" decoding="async">
-          </a>
-          <figcaption>Service-centre KPI view, Power BI.</figcaption>
+        <figure class="shot shot-diagram">
+          <div class="pipe">
+            <div class="pipe-col">
+              <span class="pipe-node">Sales</span>
+              <span class="pipe-node">Inventory</span>
+              <span class="pipe-node">Service centres</span>
+            </div>
+            <span class="pipe-link" aria-hidden="true"></span>
+            <div class="pipe-col">
+              <span class="pipe-node"><b>SQL + Python</b><span>clean, validate, join</span></span>
+            </div>
+            <span class="pipe-link" aria-hidden="true"></span>
+            <div class="pipe-col">
+              <span class="pipe-node"><b>Validated data</b><span>one source of truth</span></span>
+            </div>
+            <span class="pipe-link" aria-hidden="true"></span>
+            <div class="pipe-col">
+              <span class="pipe-node">KPI dashboards</span>
+              <span class="pipe-node">Pricing analysis</span>
+            </div>
+          </div>
+          <figcaption>The system, drawn without client figures: three sources that used to live in different places, cleaned and joined in SQL and Python, then the dashboards and the pricing views.</figcaption>
         </figure>
-        -->
       </div>
       <aside class="case-side">
         <div class="proof">
           <span class="proof-k">Proof</span>
           <p>Client system, so nothing here is public. On a call I open the live dashboards, from the pricing views down to the pipeline that feeds them.</p>
-        </div>
-        <div class="flow" aria-hidden="true">
-          <span>Sources</span><i></i><span>SQL / Python</span><i></i><span>Model</span><i></i><span>Power BI</span>
         </div>
       </aside>
     </article>
@@ -141,17 +165,12 @@
           </div>
         </div>
         <ul class="chips"><li>Excel</li><li>SQL</li><li>Power BI</li><li>Python</li></ul>
-        <!-- SHOT SLOT 2/3. Save the file as assets/shots/case-02-platform.png (16:10, 1600px wide
-             or larger, PNG), delete these comment markers, and correct the caption
-             so it describes what the screenshot actually shows. A platform screenshot, not a certificate, is what proves 2,500+ people went through it. -->
-        <!--
-        <figure class="shot">
-          <a href="assets/shots/case-02-platform.png" target="_blank" rel="noopener">
-            <img src="assets/shots/case-02-platform.png" alt="Course platform page listing the SQL course modules and student tasks" width="1600" height="1000" loading="lazy" decoding="async">
+        <figure class="shot shot-natural">
+          <a href="assets/shots/case-02-platform.jpg" target="_blank" rel="noopener">
+            <img src="assets/shots/case-02-platform.jpg" alt="Barakat Analytics Academy site on a phone: the logo bar, then an instructor section headed with his name in Arabic" width="1240" height="820" loading="lazy" decoding="async">
           </a>
-          <figcaption>The course as students see it: modules, tasks and progress.</figcaption>
+          <figcaption>The academy site on a phone, the instructor section headed with his name in Arabic. barakatanalyticsacademy.online</figcaption>
         </figure>
-        -->
       </div>
       <aside class="case-side">
         <a class="proof-video" href="https://youtu.be/YVEsYPGCaOM" rel="noopener">
@@ -188,17 +207,26 @@
           </div>
         </div>
         <ul class="chips"><li>SQL</li><li>BigQuery</li><li>Power BI</li><li>ETL</li></ul>
-        <!-- SHOT SLOT 3/3. Save the file as assets/shots/case-03-warehouse.png (16:10, 1600px wide
-             or larger, PNG), delete these comment markers, and correct the caption
-             so it describes what the screenshot actually shows. A schema or query-result screenshot; blur project ids you do not want public. -->
-        <!--
-        <figure class="shot">
-          <a href="assets/shots/case-03-warehouse.png" target="_blank" rel="noopener">
-            <img src="assets/shots/case-03-warehouse.png" alt="BigQuery console showing the modelled reporting tables" width="1600" height="1000" loading="lazy" decoding="async">
-          </a>
-          <figcaption>The reporting layer in BigQuery, one table per business question.</figcaption>
+        <figure class="shot shot-diagram">
+          <div class="pipe">
+            <div class="pipe-col">
+              <span class="pipe-node">Source files</span>
+            </div>
+            <span class="pipe-link" aria-hidden="true"></span>
+            <div class="pipe-col">
+              <span class="pipe-node"><b>ETL into BigQuery</b><span>documented, tested</span></span>
+            </div>
+            <span class="pipe-link" aria-hidden="true"></span>
+            <div class="pipe-col">
+              <span class="pipe-node"><b>Modelled tables</b><span>one per question</span></span>
+            </div>
+            <span class="pipe-link" aria-hidden="true"></span>
+            <div class="pipe-col">
+              <span class="pipe-node">Power BI dashboards</span>
+            </div>
+          </div>
+          <figcaption>The layer underneath: files land in BigQuery, one modelled table per business question, and every dashboard reads from that instead of from its own export.</figcaption>
         </figure>
-        -->
       </div>
     </article>
 
@@ -224,16 +252,6 @@
     </div>
   </section>
 
-  <!-- ============ NUMBERS ============ -->
-  <section class="wrap numbers" aria-label="Key numbers">
-    <p class="cap">In numbers</p>
-    <dl class="stats" data-r>
-      <div class="stat"><dt>2,500+</dt><dd>students trained at Barakat Analytics</dd></div>
-      <div class="stat"><dt>3</dt><dd>roles at Mismar, from spare-parts operations to data engineering</dd></div>
-      <div class="stat"><dt>3</dt><dd>awards, including first place at Arab level, EISTEF 2025</dd></div>
-      <div class="stat"><dt>7</dt><dd>certifications, IBM, MCIT&nbsp;/&nbsp;DEPI, ITIDA and others</dd></div>
-    </dl>
-  </section>
 
   <!-- ============ EXPERIENCE ============ -->
   <section id="experience" class="sec wrap">
@@ -458,6 +476,93 @@
   /* safety net: whatever has not been revealed after 2s becomes visible */
   window.setTimeout(showAll, 2000);
 
+})();
+
+/* The hero field: drifting nodes and the lines between them, drawn on one
+   canvas with no library. It stops when the hero is off screen or the tab is
+   hidden, draws a single still frame when motion is reduced or the device is
+   slow, and never touches the DOM while it runs. */
+(function () {
+  var field = document.querySelector('.hero-field');
+  if (!field || !field.getContext) return;
+  var ctx = field.getContext('2d');
+  var host = field.parentNode;
+  var nodes = [], raf = 0, live = false, w = 0, h = 0, dpr = 1;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    || (navigator.connection && navigator.connection.saveData)
+    || (navigator.hardwareConcurrency || 8) <= 2;
+
+  function size() {
+    var r = host.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(1, Math.round(r.width));
+    h = Math.max(1, Math.round(r.height));
+    field.width = Math.round(w * dpr);
+    field.height = Math.round(h * dpr);
+    field.style.width = w + 'px';
+    field.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = w < 620 ? 18 : 32, i;
+    nodes = [];
+    for (i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16,
+        r: Math.random() * 1.3 + 0.8
+      });
+    }
+  }
+
+  function draw(move) {
+    ctx.clearRect(0, 0, w, h);
+    var i, j, a, b, dx, dy, d2, lim = 130 * 130;
+    ctx.fillStyle = 'rgba(143,176,255,.55)';
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      if (move) {
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx = -a.vx;
+        if (a.y < 0 || a.y > h) a.vy = -a.vy;
+      }
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.strokeStyle = 'rgba(143,176,255,.10)';
+    ctx.lineWidth = 1;
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      for (j = i + 1; j < nodes.length; j++) {
+        b = nodes[j];
+        dx = a.x - b.x; dy = a.y - b.y; d2 = dx * dx + dy * dy;
+        if (d2 < lim) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+    }
+  }
+
+  function loop() { draw(true); raf = window.requestAnimationFrame(loop); }
+  function start() { if (raf || calm || !live) return; raf = window.requestAnimationFrame(loop); }
+  function stop() { if (raf) { window.cancelAnimationFrame(raf); raf = 0; } }
+
+  size();
+  draw(false);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      live = entries[0].isIntersecting;
+      if (live && !document.hidden) start(); else stop();
+    }, { threshold: 0 }).observe(host);
+  } else { live = true; start(); }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else if (live) start();
+  });
+
+  var t;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = window.setTimeout(function () { size(); draw(false); if (live && !calm) start(); }, 200);
+  });
 })();
 </script>
 </body>
